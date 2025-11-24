@@ -1,0 +1,35 @@
+{
+  "name": "weather-api",
+  "version": "1.0.0",
+  "description": "Simple Weather API service with Node.js TypeScript Express",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.ts",
+    "dev:watch": "nodemon --verbose src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "clean": "rimraf dist",
+    "test:endpoints": "echo '🧪 Testing endpoints...' && curl -s http://localhost:3001/health && echo '\\n✅ Health OK' && curl -s 'http://localhost:3001/weather-data?city=London' && echo '\\n✅ Weather OK'"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^20.10.0",
+    "nodemon": "^3.0.2",
+    "rimraf": "^5.0.5",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

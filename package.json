@@ -1,0 +1,26 @@
+{
+  "name": "full-stack-app-template",
+  "version": "1.0.0",
+  "description": "Full-stack application template with Node.js Express, NestJS, and React",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:express\" \"npm run dev:nestjs\" \"npm run dev:react\"",
+    "dev:express": "npm run dev --workspace=@app/express-service",
+    "dev:nestjs": "npm run dev --workspace=@app/nestjs-service",
+    "dev:react": "npm run dev --workspace=@app/react-app",
+    "build": "npm run build --workspaces",
+    "install:all": "npm install --workspaces",
+    "clean": "npm run clean --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
