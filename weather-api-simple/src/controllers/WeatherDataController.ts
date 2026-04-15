@@ -22,7 +22,7 @@ export class WeatherDataController {
     if ((!city || city === "") && (!lat || lat === "" || !lon || lon === "")) {
       return res.status(400).json({
         error: ErrorCodes.INVALID_INPUT,
-        message: "You must provide either a city or both lat and lon.",
+        message: "You must provide either a city or both lat and lon",
       });
     }
 
